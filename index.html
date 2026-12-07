@@ -24,7 +24,7 @@
 
     <!-- OPEN GRAPH / WHATSAPP / FACEBOOK -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Gilang Dwi Permana | IT Support & Networking">
+    <meta property="og:title" content="Gilang Dwi Permana | IT Support &amp; Networking">
     <meta property="og:description" content="Website portofolio Gilang Dwi Permana di bidang IT Support, Networking, Cyber Security, Pemrograman, dan Artificial Intelligence.">
     <meta property="og:url" content="https://gilgil.my.id/">
     <meta property="og:image" content="https://gilgil.my.id/PP.png">
@@ -37,293 +37,541 @@
     <meta name="twitter:image" content="https://gilgil.my.id/PP.png">
 
     <!-- FAVICON -->
-    <link rel="icon" type="image/jpeg" href="Favicon.black.jpeg"
-     media="(prefers-color-scheme: light)">
-    <link rel="icon" type="image/jpeg" href="Favicon.white.jpeg" 
-     media="(prefers-color-scheme: dark)">
-
-
+    <link rel="icon" type="image/jpeg" href="jpeg/Favicon.black.jpeg" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/jpeg" href="jpeg/Favicon.white.jpeg" media="(prefers-color-scheme: dark)">
 
     <!-- FONT -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
     <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Gilang Dwi Permana",
-    "url": "https://gilgil.my.id",
-    "image": "https://gilgil.my.id/PP.png",
-    "jobTitle": "Pelajar IT",
-    "description": "Pelajar yang memiliki minat pada IT Support, Networking, Cyber Security, Pemrograman, dan Artificial Intelligence.",
-    "sameAs": [
-        "https://instagram.com/langgprmnaaa_",
-        "https://linkedin.com/in/gilangdwipermana"
-    ]
-}
-</script>
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Gilang Dwi Permana",
+        "url": "https://gilgil.my.id",
+        "image": "https://gilgil.my.id/PP.png",
+        "jobTitle": "Pelajar IT",
+        "description": "Pelajar yang memiliki minat pada IT Support, Networking, Cyber Security, Pemrograman, dan Artificial Intelligence.",
+        "sameAs": [
+            "https://instagram.com/langgprmnaaa_",
+            "https://linkedin.com/in/gilangdwipermana"
+        ]
+    }
+    </script>
 </head>
 <body>
-  
-```html
-<!-- ===== ROBOT INTRO 3D ===== -->
-<div id="robotIntro">
-  <div class="robot-aura"></div>
 
-  <div class="robot-intro-copy">
-    <span class="robot-intro-kicker">SYSTEM ONLINE</span>
-    <h2>IDENTITY VERIFICATION</h2>
-    <p>Scan sidik jari untuk memulai pengalaman.</p>
+  <!-- Custom Cursor (Crafto Signature) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor-dot-wrap"><span class="cursor-dot"></span></div>
+    <div class="cursor-ring-wrap">
+      <span class="cursor-ring"></span>
+      <span class="cursor-label"></span>
+    </div>
   </div>
 
-  <div class="robot-scene">
-    <!-- Model robot 3D akan dimuat oleh JavaScript -->
-    <canvas id="robotCanvas" aria-label="Robot 3D interaktif">
-      Browser kamu tidak mendukung canvas.
-    </canvas>
-  </div>
+  <!-- Scroll Progress -->
+  <div class="progress" id="progress"></div>
 
-  <div class="robot-intro-controls">
-    <button id="fingerScanner" type="button"
-            aria-label="Mulai pemindaian sidik jari">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 11v3"/>
-        <path d="M9 10a3 3 0 0 1 6 0v4"/>
-        <path d="M6 11v2a6 6 0 0 0 1 3"/>
-        <path d="M18 11v2a6 6 0 0 1-1 4"/>
-        <path d="M9 16a3 3 0 0 0 6 0"/>
-        <path d="M4 10a8 8 0 0 1 16 0"/>
-        <path d="M12 19v2"/>
-      </svg>
-    </button>
-
-    <p class="robot-scan-status" id="robotScanStatus"
-       aria-live="polite">
-      SENTUHKAN UNTUK MEMINDAI
-    </p>
-
-    <button id="robotEnter" type="button">
-      Masuk ke Portofolio →
-    </button>
-  </div>
-</div>
-<!-- ===== AKHIR ROBOT INTRO ===== -->
-```
-
-
-  <div class="pixel-snow-container" id="pixel-snow"></div>
-  
-  
-<div class="progress" id="progress"></div>
-
-<!-- BACKGROUND FOTO: ganti bg1.jpg, bg2.jpg, bg3.jpg dengan fotomu / foto proyekmu -->
-<div class="bgshow" aria-hidden="true">
-  <div style="background-image:url('bg1.jpg')"></div>
-  <div style="background-image:url('bg2.jpg')"></div>
-  <div style="background-image:url('bg3.jpg')"></div>
-</div>
-
-
-<!-- NAVBAR CYBER -->
-<nav class="cyber-nav" id="cyberNav">
-    <a href="#beranda" class="nav-brand" aria-label="Beranda">
-        <span class="brand-icon">G</span>
-        <span class="brand-text">GILANG<span>.</span></span>
+  <!-- FLOATING PILL NAVBAR -->
+  <nav class="pill-nav" id="pillNav" aria-label="Navigasi utama">
+    <a href="#beranda" class="nav-brand" data-cursor="hover">
+      <span class="brand-full">GILANG</span>
+      <span class="brand-mini">G</span>
     </a>
-
-    <button
-        class="nav-toggle"
-        id="navToggle"
-        aria-label="Buka menu navigasi"
-        aria-expanded="false"
-        aria-controls="navMenu"
-        type="button">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
-
-    <div class="nav-menu" id="navMenu">
-        <a href="#beranda" class="nav-link active">
-            <span class="nav-number">01</span> Beranda
-        </a>
-
-        <a href="#tentang" class="nav-link">
-            <span class="nav-number">02</span> Tentang
-        </a>
-
-        <a href="#keahlian" class="nav-link">
-            <span class="nav-number">03</span> Keahlian
-        </a>
-
-        <a href="#pengalaman" class="nav-link">
-            <span class="nav-number">04</span> Jejak
-        </a>
-
-        <a href="#proyek" class="nav-link">
-            <span class="nav-number">05</span> Proyek
-        </a>
-
-        <a href="#sertifikat" class="nav-link">
-            <span class="nav-number">06</span> Sertifikasi
-        </a>
-
-        <a href="#kontak" class="nav-contact">
-            Let's Talk <span>↗</span>
-        </a>
+    <div class="nav-items">
+      <a href="#beranda" class="nav-item active">Beranda</a>
+      <a href="#tentang" class="nav-item">Tentang</a>
+      <a href="#proyek" class="nav-item">Proyek</a>
+      <a href="#Skills" class="nav-item">Skills</a>
+      <a href="#pengalaman" class="nav-item">Jejak</a>
+      <a href="#sertifikat" class="nav-item">Sertifikasi</a>
+      <a href="#kontak" class="nav-item">Kontak</a>
     </div>
-</nav>
+  </nav>
 
+  <!-- HERO SECTION (NAVY PARALLAX HERO - CRAFTO STYLE) -->
+  <section class="hero" id="beranda">
+    <div class="hero-bg-word" aria-hidden="true">GILANG</div>
 
-<header class="hero" id="beranda">
-  <div class="wrap">
-    <div>
-      <p class="hi">Halo, everyone!</p>
-      <h1><span><b>Gilang Dwi Permana</b></span><span><b></b></span></h1>
-      <p class="role"><span id="typing"></span><span class="cursor"></span></p>
-      <p class="lead">Saya senang menciptakan hal-hal baru dan mengembangkan ide. Saya juga menyukai pemecahan masalah.. Di sini anda bisa kenal saya lebih dekat dan melihat apa saja yang sudah saya buat.</p>
-      <div class="btns"><a href="#proyek" class="btn main">Lihat proyek saya</a><a href="#kontak" class="btn ghost">Contact Saya</a></div>
-    </div>
-    <div class="photo" id="photo">
-      <div class="shape"><span>GP</span>
-        <!-- GANTI foto-profil.jpg dengan fotomu -->
-        <img src="PP.png" alt="Foto profil Gilang Dwi Permana">
-     </div>
-      <span class="sticker s2" style="--r:-6deg">Mojokerto, Indonesia</span>
-    </div>
-  </div>
-</header>
+    <div class="wrap hero-layout">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Halo, everyone!</span>
+        </div>
 
-<div class="marquee" aria-hidden="true"><div>
-  <span>Networking</span><span>✦</span><span>Cyber Security</span><span>✦</span><span>Programmer</span><span>✦</span><span>Artificial Intelligence</span><span>✦</span><span>Kolaborasi</span><span>✦</span>
-  <span>Networking</span><span>✦</span><span>Cyber Security</span><span>✦</span><span>Programmer</span><span>✦</span><span>Artificial Intelligence</span><span>✦</span><span>Kolaborasi</span><span>✦</span>
-</div></div>
+        <h1 class="hero-title">
+          <span class="title-line title-line-outline">
+            <b class="title-outline">Gilang Dwi</b>
+            <svg class="title-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8"/>
+            </svg>
+          </span>
+          <span class="title-line title-line-solid">
+            <b class="title-solid">Permana</b>
+          </span>
+        </h1>
 
-<section class="light" id="tentang">
-  <div class="wrap reveal">
-    <h2>Sedikit cerita tentang saya</h2>
-    <div class="bento">
-      <div class="tile t-bio">
-        <h3>Siapa saya?</h3>
-        <p>Saya <b>Gilang Dwi Permana</b>, seorang pelajar SMK yang tinggal di Mojokerto. Saya tertarik pada bidang teknologi baik itu dari Networking, Cyber Security, Pemrograman, hingga Artificial Intelligence.. Saya terus belajar setiap hari untuk mengembangkan keterampilan saya.</p>
-        <p>Sejak 2024, saya menekuni bidang teknologi. Dari situ saya belajar bahwa hasil terbaik datang dari rasa ingin tahu dan niat belajar yang kuat.</p>
-      </div>
-      <div class="tile t-stat"><b data-n="3">0</b><span>Tahun belajar</span></div>
-      <div class="tile t-stat"><b data-n="12">0</b><span>Proyek selesai</span></div>
-      <div class="tile t-hob"><h3>Hobi saya</h3><div class="chips"><span>Investasi</span><span>Fotografi</span><span>Freelance</span><span>Olahraga</span></div></div>
-      <div class="tile t-loc"><h3>Info singkat</h3><ul>
-        <li>Domisili<span>Mojokerto</span></li><li>Pendidikan<span>SMKN 1 Pungging</span></li><li>Bahasa<span>Indonesia, Inggris</span></li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="glass" id="keahlian">
-  <div class="wrap reveal">
-    <h2>Keahlian saya</h2>
-    <div class="rings">
-      <div class="ring"><div class="dial" data-p="90"><b>90%</b></div><h3>Leadership</h3><p>Kepemimpinan</p></div>
-      <div class="ring"><div class="dial" data-p="80"><b>80%</b></div><h3>Time Management</h3><p>Manajemen Waktu</p></div>
-      <div class="ring"><div class="dial" data-p="75"><b>75%</b></div><h3>Communication</h3><p>Komunikasi</p></div>
-      <div class="ring"><div class="dial" data-p="85"><b>85%</b></div><h3>Adaptasi</h3><p>Mobilitas</p></div>
-      <div class="ring"><div class="dial" data-p="88"><b>88%</b></div><h3>Teamwork</h3><p>Kerja tim</p></div>
-      <div class="ring"><div class="dial" data-p="78"><b>78%</b></div><h3>Creative Thinking</h3><p>Kreativitas</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="light" id="pengalaman">
-  <div class="wrap reveal">
-    <h2>Pendidikan &amp; pengalaman</h2>
-    <div class="rows">
-      <div class="row"><div class="yr">2025 – kini</div><div><h3>Siswa Jurusan Teknik Jaringan Komputer dan Telekomunikasi</h3><p>SMKN 1 Pungging.Di sini Saya mengikuti sebuah organisasi yaitu Network IT Club.</p></div></div>
-      <div class="row"><div class="yr">2022 – 2025</div><div><h3>Siswa Sekolah Menengah Pertama</h3><p>SMPN 2 Krembung. Menjadi ketua MPK selama satu periode, Menekuni tentang ilmu komputer, dan pernah membuat sebuah game dari Scratch.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="glass" id="proyek">
-  <div class="wrap reveal">
-    <h2>Proyek pilihan</h2>
-    <div class="projects">
-      <a href="#" class="proj"><img src="inc.jpeg" alt="Foto proyek 1" onerror="this.remove()"><div class="info"><h3>Nama Proyek Pertama</h3><p>Satu atau dua kalimat tentang masalah yang diselesaikan proyek ini.</p><div class="chips"><span>HTML</span><span>CSS</span></div></div></a>
-      <a href="#" class="proj"><img src="proyek2.jpg" alt="Foto proyek 2" onerror="this.remove()"><div class="info"><h3>Proyek Kedua</h3><p>Jelaskan peran kamu dan hasil akhirnya.</p><div class="chips"><span>JavaScript</span></div></div></a>
-      <a href="#" class="proj"><img src="proyek3.jpg" alt="Foto proyek 3" onerror="this.remove()"><div class="info"><h3>Nama Proyek Ketiga</h3><p>Ceritakan apa yang paling kamu pelajari dari proyek ini.</p><div class="chips"><span>Desain</span><span>Riset</span></div></div></a>
-    </div>
-  </div>
-</section>
-
-<section id="sertifikat" class="cert-section">
-    <div class="cert-header reveal">
-        <span class="cert-label">VERIFIED ACHIEVEMENTS</span>
-        <h2>Sertifikat & <span>Pencapaian</span></h2>
-        <p>
-            Klik salah satu sertifikat untuk melihat informasi
-            lengkap dan detail pencapaiannya.
+        <p class="hero-role">
+          <span id="typing"></span><span class="typing-cursor" aria-hidden="true">|</span>
         </p>
+
+        <p class="hero-lead">
+          Saya senang menciptakan hal-hal baru dan mengembangkan ide. Saya juga menyukai pemecahan masalah di bidang teknologi — mulai dari Networking, Cyber Security, Pemrograman, hingga Artificial Intelligence.
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="portrait-stage" id="photo" data-cursor="view" data-cursor-text="GILANG">
+          <div class="portrait-ring"></div>
+          <div class="portrait-frame">
+            <span class="portrait-fallback">GP</span>
+            <img src="jpeg/PP.png" alt="Foto profil Gilang Dwi Permana">
+          </div>
+          <div class="portrait-tag">
+            <span class="tag-label">IT Student</span>
+            <strong>SMKN 1 Pungging</strong>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="cert-filters reveal">
-        <button class="cert-filter active" data-filter="all" type="button">Semua</button>
-        <button class="cert-filter" data-filter="cyber" type="button">Cyber Security</button>
-        <button class="cert-filter" data-filter="networking" type="button">Networking</button>
-        <button class="cert-filter" data-filter="programming" type="button">Programming</button>
-        <button class="cert-filter" data-filter="support" type="button">IT Support</button>
+  <!-- EDITORIAL MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Networking</span><span class="sep">✦</span>
+      <span>Cyber Security</span><span class="sep">✦</span>
+      <span>Programmer</span><span class="sep">✦</span>
+      <span>Artificial Intelligence</span><span class="sep">✦</span>
+      <span>IT Support</span><span class="sep">✦</span>
+      <span>Kolaborasi</span><span class="sep">✦</span>
+      <span>Networking</span><span class="sep">✦</span>
+      <span>Cyber Security</span><span class="sep">✦</span>
+      <span>Programmer</span><span class="sep">✦</span>
+      <span>Artificial Intelligence</span><span class="sep">✦</span>
+      <span>IT Support</span><span class="sep">✦</span>
+      <span>Kolaborasi</span><span class="sep">✦</span>
     </div>
+  </div>
 
-    <div class="cert-grid">
+  <!-- ABOUT / INTRO BIO (LIGHT EDITORIAL) -->
+  <section class="section-light" id="tentang">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div class="section-index">Tentang Saya</div>
+        <h2>Sedikit cerita tentang saya &amp; fokus yang ditekuni.</h2>
+      </div>
 
+      <div class="about-editorial">
+        <div class="about-story">
+          <h3>Siapa saya?</h3>
+          <p class="lead-story">
+            Saya <strong>Gilang Dwi Permana</strong>, seorang pelajar SMK di Mojokerto yang berfokus pada pengembangan kemampuan di bidang <strong>Networking, Cyber Security, Pemrograman, dan Artificial Intelligence</strong>.
+          </p>
+          <p>
+            Sejak 2024, saya menekuni dunia teknologi secara aktif. Dari situ saya belajar bahwa hasil terbaik datang dari rasa ingin tahu, ketekunan praktik langsung, dan niat belajar yang konsisten setiap hari.
+          </p>
+
+          <div class="about-pillars">
+            <div class="pillar-item">
+              <h4>Networking &amp; IT</h4>
+              <p>Memahami infrastruktur jaringan komputer, konfigurasi perangkat, dan dukungan teknis sistem.</p>
+            </div>
+            <div class="pillar-item">
+              <h4>Cyber Security</h4>
+              <p>Mempelajari dasar keamanan siber, mitigasi ancaman digital, dan perlindungan sistem informasi.</p>
+            </div>
+            <div class="pillar-item">
+              <h4>Code &amp; AI</h4>
+              <p>Membangun aplikasi web modern serta mengeksplorasi teknologi kecerdasan buatan.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="about-aside">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-number" data-n="4">0+</div>
+              <p class="stat-label">Tahun Belajar</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" data-n="2">0+</div>
+              <p class="stat-label">Bidang Dipelajari</p>
+            </div>
+          </div>
+
+          <div class="meta-table">
+            <div class="meta-row">
+              <span>Domisili</span>
+              <strong>Mojokerto, Indonesia</strong>
+            </div>
+            <div class="meta-row">
+              <span>Sekolah</span>
+              <strong>SMKN 1 Pungging (TKJ)</strong>
+            </div>
+            <div class="meta-row">
+              <span>Organisasi</span>
+              <strong>Network IT Club</strong>
+            </div>
+            <div class="meta-row">
+              <span>Fokus Utama</span>
+              <strong>IT Support &amp; Networking</strong>
+            </div>
+          </div>
+
+          <div class="hobby-panel">
+            <span class="hobby-title">Hobi &amp; Minat</span>
+            <div class="hobby-list">
+              <span>Investasi</span>
+              <span>Fotografi</span>
+              <span>Freelance</span>
+              <span>Olahraga</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYEK PILIHAN (WORK SHOWCASE + LIGHTBOX) -->
+  <section class="section-tint" id="proyek">
+    <div class="wrap reveal">
+      <div class="section-head section-head-split">
+        <div>
+          <div class="section-index">Proyek Pilihan</div>
+          <h2>Karya &amp; eksplorasi terbaru.</h2>
+        </div>
+        <p class="section-desc">Klik setiap proyek untuk melihat detail singkat dan teknologi yang digunakan.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="proj-card proj-featured"
+                 tabindex="0" role="button" aria-haspopup="dialog"
+                 data-cursor="view" data-cursor-text="LIHAT"
+                 data-proj-title="Nama Proyek Pertama"
+                 data-proj-category="Web Design • Front-end"
+                 data-proj-desc="Satu atau dua kalimat tentang masalah yang diselesaikan proyek ini. Dirancang dengan tampilan modern dan struktur responsif."
+                 data-proj-tags="HTML, CSS"
+                 data-proj-image="inc.jpeg">
+          <div class="proj-media">
+            <img src="inc.jpeg" alt="Foto proyek 1" onerror="this.style.display='none'">
+            <div class="proj-placeholder"><span>✦</span></div>
+            <div class="proj-hover-badge">Lihat Detail ↗</div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <h3>Nama Proyek Pertama</h3>
+              <div class="chips"><span>HTML</span><span>CSS</span></div>
+            </div>
+            <p>Satu atau dua kalimat tentang masalah yang diselesaikan proyek ini.</p>
+          </div>
+        </article>
+
+        <article class="proj-card"
+                 tabindex="0" role="button" aria-haspopup="dialog"
+                 data-cursor="view" data-cursor-text="LIHAT"
+                 data-proj-title="Proyek Kedua"
+                 data-proj-category="Interactive Web"
+                 data-proj-desc="Jelaskan peran kamu dan hasil akhirnya. Mengutamakan performa ringan dan interaksi yang mulus."
+                 data-proj-tags="JavaScript"
+                 data-proj-image="proyek2.jpg">
+          <div class="proj-media">
+            <img src="proyek2.jpg" alt="Foto proyek 2" onerror="this.style.display='none'">
+            <div class="proj-placeholder"><span>✦</span></div>
+            <div class="proj-hover-badge">Lihat Detail ↗</div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <h3>Proyek Kedua</h3>
+              <div class="chips"><span>JavaScript</span></div>
+            </div>
+            <p>Jelaskan peran kamu dan hasil akhirnya.</p>
+          </div>
+        </article>
+
+        <article class="proj-card"
+                 tabindex="0" role="button" aria-haspopup="dialog"
+                 data-cursor="view" data-cursor-text="LIHAT"
+                 data-proj-title="Nama Proyek Ketiga"
+                 data-proj-category="UI/UX &amp; Research"
+                 data-proj-desc="Ceritakan apa yang paling kamu pelajari dari proyek ini, mulai dari riset kebutuhan hingga implementasi desain."
+                 data-proj-tags="Desain, Riset"
+                 data-proj-image="proyek3.jpg">
+          <div class="proj-media">
+            <img src="proyek3.jpg" alt="Foto proyek 3" onerror="this.style.display='none'">
+            <div class="proj-placeholder"><span>✦</span></div>
+            <div class="proj-hover-badge">Lihat Detail ↗</div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <h3>Nama Proyek Ketiga</h3>
+              <div class="chips"><span>Desain</span><span>Riset</span></div>
+            </div>
+            <p>Ceritakan apa yang paling kamu pelajari dari proyek ini.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SAYA (CRAFTO PROGRESS BARS + RINGS) -->
+  <section class="section-navy" id="Skills">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div class="section-index index-light">Skills Saya</div>
+        <h2 class="title-white">Kompetensi &amp; keterampilan yang terus saya kembangkan.</h2>
+      </div>
+
+      <div class="skills-split">
+        <!-- SOFT SKILLS -->
+        <div class="skill-panel">
+          <h3 class="skill-group-title">Soft Skills</h3>
+          <div class="skill-bars">
+            <div class="skill-bar-item" data-p="85">
+              <div class="skill-bar-top">
+                <span class="skill-name">Leadership <small>Kepemimpinan</small></span>
+                <span class="skill-percent">0%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+
+            <div class="skill-bar-item" data-p="90">
+              <div class="skill-bar-top">
+                <span class="skill-name">Time Management <small>Manajemen Waktu</small></span>
+                <span class="skill-percent">0%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+
+            <div class="skill-bar-item" data-p="80">
+              <div class="skill-bar-top">
+                <span class="skill-name">Communication <small>Komunikasi</small></span>
+                <span class="skill-percent">0%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HARD SKILLS -->
+        <div class="skill-panel">
+          <h3 class="skill-group-title">Hard Skills</h3>
+          <div class="skill-bars">
+            <div class="skill-bar-item" data-p="0">
+              <div class="skill-bar-top">
+                <span class="skill-name">Coming Soon <small>Segera hadir</small></span>
+                <span class="skill-percent">0%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+
+            <div class="skill-bar-item" data-p="0">
+              <div class="skill-bar-top">
+                <span class="skill-name">Coming Soon <small>Segera hadir</small></span>
+                <span class="skill-percent">0%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+
+            <div class="skill-bar-item" data-p="0">
+              <div class="skill-bar-top">
+                <span class="skill-name">Coming Soon <small>Segera hadir</small></span>
+                <span class="skill-percent">0%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDIDIKAN & PENGALAMAN (CRAFTO ACCOLADES / EDITORIAL ROWS) -->
+  <section class="section-light" id="pengalaman">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div class="section-index">Jejak &amp; Pendidikan</div>
+        <h2>Pendidikan &amp; Pengalaman.</h2>
+      </div>
+
+      <div class="editorial-rows">
+        <div class="ed-row">
+          <div class="ed-year">2025 – kini</div>
+          <div class="ed-main">
+            <h3>Siswa Jurusan Teknik Jaringan Komputer dan Telekomunikasi</h3>
+            <p class="ed-place">SMKN 1 Pungging</p>
+          </div>
+          <div class="ed-desc">
+            Di sini saya mengikuti sebuah organisasi yaitu Network IT Club, sekaligus menjadi bagian dari IT Engineer di sekolah ini.
+          </div>
+        </div>
+
+        <div class="ed-row">
+          <div class="ed-year">2022 – 2025</div>
+          <div class="ed-main">
+            <h3>Siswa Sekolah Menengah Pertama</h3>
+            <p class="ed-place">SMPN 2 Krembung</p>
+          </div>
+          <div class="ed-desc">
+            Menjadi ketua MPK selama satu periode, menjadi anggota OSIS selama satu tahun, dan mulai menekuni ilmu komputer.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. SERTIFIKASI & PENCAPAIAN -->
+  <section id="sertifikat" class="cert-section">
+    <div class="wrap">
+      <div class="cert-header reveal">
+        <h2>Sertifikat &amp; <span>Pencapaian</span></h2>
+        <p>
+          Klik salah satu sertifikat untuk melihat informasi lengkap dan detail pencapaiannya.
+        </p>
+      </div>
+
+      <div class="cert-filters reveal">
+        <button class="cert-filter active" data-filter="all" type="button" aria-pressed="true">Semua</button>
+        <button class="cert-filter" data-filter="cyber" type="button" aria-pressed="false">Cyber Security</button>
+        <button class="cert-filter" data-filter="networking" type="button" aria-pressed="false">Networking</button>
+        <button class="cert-filter" data-filter="programming" type="button" aria-pressed="false">Programming</button>
+      </div>
+
+      <div class="cert-grid">
         <article class="cert-card" data-category="cyber"
             tabindex="0" role="button" aria-haspopup="dialog"
-            data-title="Cyber Security Fundamentals"
+            data-cursor="view" data-cursor-text="DETAIL"
+            data-title="Cyber Frontier 2026: Beyond The Attack"
             data-category-name="Cyber Security"
-            data-issuer="Isi nama penyelenggara"
-            data-date="Isi tanggal terbit"
-            data-description="Sertifikat pembelajaran dasar keamanan siber, termasuk pengenalan ancaman digital, keamanan akun, dan prinsip perlindungan informasi."
-            data-image="assets/certificates/cyber-security.jpg">
+            data-issuer="Siber Sentinel Asia x Diskominfo Kota Semarang"
+            data-date="31 Oktober – 1 November 2026"
+            data-description="Sertifikat partisipasi dalam Babak Penyisihan Kompetisi CTF dan OSINT Cyber Frontier 2026 bersama Tim Pungging Jaya."
+            data-image="assets/certificates/cyber-frontier-2026.jpg">
 
             <div class="cert-image">
-                <img src="assets/certificates/cyber-security.jpg"
-                     alt="Sertifikat Cyber Security"
+                <img src="assets/certificates/cyber-frontier-2026.jpg"
+                     alt="Sertifikat Cyber Frontier 2026"
                      onerror="this.style.display='none'">
+                <div class="cert-placeholder-icon">✦</div>
                 <span class="cert-badge">CYBER SECURITY</span>
                 <div class="cert-overlay"><span class="cert-view">Lihat Detail ↗</span></div>
             </div>
             <div class="cert-content">
                 <span class="cert-year">2026</span>
-                <h3>Cyber Security Fundamentals</h3>
-                <p>Klik untuk melihat informasi sertifikat.</p>
+                <h3>Cyber Frontier 2026 (CTF &amp; OSINT)</h3>
+                <p>Siber Sentinel Asia x Diskominfo Kota Semarang</p>
+            </div>
+        </article>
+
+        <article class="cert-card" data-category="cyber"
+            tabindex="0" role="button" aria-haspopup="dialog"
+            data-cursor="view" data-cursor-text="DETAIL"
+            data-title="IT Fest 2026 — Kompetisi Capture The Flag (CTF)"
+            data-category-name="Cyber Security"
+            data-issuer="HIMPRO-TI Universitas Muria Kudus"
+            data-date="20 Oktober 2026"
+            data-description="Sertifikat peserta dalam kompetisi Capture The Flag (CTF) pada acara IT Fest 2026 di Universitas Muria Kudus."
+            data-image="assets/certificates/it-fest-2026-umk.jpg">
+
+            <div class="cert-image">
+                <img src="assets/certificates/it-fest-2026-umk.jpg"
+                     alt="Sertifikat IT Fest 2026 CTF"
+                     onerror="this.style.display='none'">
+                <div class="cert-placeholder-icon">✦</div>
+                <span class="cert-badge">CYBER SECURITY</span>
+                <div class="cert-overlay"><span class="cert-view">Lihat Detail ↗</span></div>
+            </div>
+            <div class="cert-content">
+                <span class="cert-year">2026</span>
+                <h3>IT Fest 2026 — Capture The Flag</h3>
+                <p>HIMPRO-TI Universitas Muria Kudus</p>
+            </div>
+        </article>
+
+        <article class="cert-card" data-category="cyber"
+            tabindex="0" role="button" aria-haspopup="dialog"
+            data-cursor="view" data-cursor-text="DETAIL"
+            data-title="Jatim Cybersecurity Competition 2026"
+            data-category-name="Cyber Security"
+            data-issuer="Diskominfo Provinsi Jawa Timur"
+            data-date="2026"
+            data-description="Sertifikat peserta tim yang lolos seleksi administrasi dan mengikuti babak penyisihan Jatim Cybersecurity Competition 2026."
+            data-image="assets/certificates/jatim-cybersecurity-2026.jpg">
+
+            <div class="cert-image">
+                <img src="assets/certificates/jatim-cybersecurity-2026.jpg"
+                     alt="Sertifikat Jatim Cybersecurity Competition 2026"
+                     onerror="this.style.display='none'">
+                <div class="cert-placeholder-icon">✦</div>
+                <span class="cert-badge">CYBER SECURITY</span>
+                <div class="cert-overlay"><span class="cert-view">Lihat Detail ↗</span></div>
+            </div>
+            <div class="cert-content">
+                <span class="cert-year">2026</span>
+                <h3>Jatim Cybersecurity Competition 2026</h3>
+                <p>Diskominfo Provinsi Jawa Timur</p>
             </div>
         </article>
 
         <article class="cert-card" data-category="networking"
             tabindex="0" role="button" aria-haspopup="dialog"
-            data-title="Computer Networking"
+            data-cursor="view" data-cursor-text="DETAIL"
+            data-title="Sertifikat Kelulusan: Jaringan Dasar"
             data-category-name="Networking"
-            data-issuer="Isi nama penyelenggara"
-            data-date="Isi tanggal terbit"
-            data-description="Pembelajaran jaringan komputer, konsep IP address, perangkat jaringan, dan dasar konfigurasi jaringan."
-            data-image="assets/certificates/networking.jpg">
+            data-issuer="ID-Networkers (IDN.ID)"
+            data-date="14 Mei 2026"
+            data-description="Menyelesaikan seluruh materi, kuis, tugas, dan lab pada kursus Jaringan Dasar (Nomor sertifikat: IDN-1778774165-180-76852)."
+            data-image="assets/certificates/idn-jaringan-dasar.jpg">
 
             <div class="cert-image">
-                <img src="assets/certificates/networking.jpg"
-                     alt="Sertifikat Networking"
+                <img src="assets/certificates/idn-jaringan-dasar.jpg"
+                     alt="Sertifikat Jaringan Dasar ID-Networkers"
                      onerror="this.style.display='none'">
+                <div class="cert-placeholder-icon">✦</div>
                 <span class="cert-badge">NETWORKING</span>
                 <div class="cert-overlay"><span class="cert-view">Lihat Detail ↗</span></div>
             </div>
             <div class="cert-content">
                 <span class="cert-year">2026</span>
-                <h3>Computer Networking</h3>
-                <p>Klik untuk melihat informasi sertifikat.</p>
+                <h3>Jaringan Dasar</h3>
+                <p>ID-Networkers (IDN.ID)</p>
+            </div>
+        </article>
+
+        <article class="cert-card" data-category="networking"
+            tabindex="0" role="button" aria-haspopup="dialog"
+            data-cursor="view" data-cursor-text="DETAIL"
+            data-title="Sertifikat Kelulusan: Belajar Linux dari Nol"
+            data-category-name="Networking"
+            data-issuer="ID-Networkers (IDN.ID)"
+            data-date="5 Oktober 2026"
+            data-description="Menyelesaikan seluruh materi, kuis, tugas, dan lab pada kursus Belajar Linux dari Nol (Nomor sertifikat: LIDN-6637353045)."
+            data-image="assets/certificates/idn-linux-dari-nol.jpg">
+
+            <div class="cert-image">
+                <img src="assets/certificates/idn-linux-dari-nol.jpg"
+                     alt="Sertifikat Belajar Linux dari Nol ID-Networkers"
+                     onerror="this.style.display='none'">
+                <div class="cert-placeholder-icon">✦</div>
+                <span class="cert-badge">NETWORKING</span>
+                <div class="cert-overlay"><span class="cert-view">Lihat Detail ↗</span></div>
+            </div>
+            <div class="cert-content">
+                <span class="cert-year">2026</span>
+                <h3>Belajar Linux dari Nol</h3>
+                <p>ID-Networkers (IDN.ID)</p>
             </div>
         </article>
 
         <article class="cert-card" data-category="programming"
             tabindex="0" role="button" aria-haspopup="dialog"
+            data-cursor="view" data-cursor-text="DETAIL"
             data-title="Web Development"
             data-category-name="Programming"
             data-issuer="Isi nama penyelenggara"
@@ -335,6 +583,7 @@
                 <img src="assets/certificates/programming.jpg"
                      alt="Sertifikat Programming"
                      onerror="this.style.display='none'">
+                <div class="cert-placeholder-icon">✦</div>
                 <span class="cert-badge">PROGRAMMING</span>
                 <div class="cert-overlay"><span class="cert-view">Lihat Detail ↗</span></div>
             </div>
@@ -344,95 +593,106 @@
                 <p>Klik untuk melihat informasi sertifikat.</p>
             </div>
         </article>
-
-        <article class="cert-card" data-category="support"
-            tabindex="0" role="button" aria-haspopup="dialog"
-            data-title="IT Support Fundamentals"
-            data-category-name="IT Support"
-            data-issuer="Isi nama penyelenggara"
-            data-date="Isi tanggal terbit"
-            data-description="Pembelajaran dasar dukungan teknis, identifikasi masalah komputer, troubleshooting perangkat keras, dan perangkat lunak."
-            data-image="assets/certificates/it-support.jpg">
-
-            <div class="cert-image">
-                <img src="assets/certificates/it-support.jpg"
-                     alt="Sertifikat IT Support"
-                     onerror="this.style.display='none'">
-                <span class="cert-badge">IT SUPPORT</span>
-                <div class="cert-overlay"><span class="cert-view">Lihat Detail ↗</span></div>
-            </div>
-            <div class="cert-content">
-                <span class="cert-year">2026</span>
-                <h3>IT Support Fundamentals</h3>
-                <p>Klik untuk melihat informasi sertifikat.</p>
-            </div>
-        </article>
-
-    </div>
-</section>
-
-<!-- JENDELA DETAIL SERTIFIKAT -->
-<div class="cert-modal" id="certModal" aria-hidden="true">
-    <div class="cert-modal-backdrop" data-close-cert></div>
-
-    <div class="cert-modal-box" role="dialog"
-         aria-modal="true" aria-labelledby="certModalTitle">
-
-        <button class="cert-modal-close" type="button"
-                aria-label="Tutup detail" data-close-cert>×</button>
-
-        <div class="cert-modal-image-wrap">
-            <img id="certModalImage" src="" alt="Pratinjau sertifikat">
-            <div id="certImageFallback" class="cert-image-fallback">
-                <span>✦</span>
-                <p>Pratinjau sertifikat belum tersedia.</p>
-                <small>Tambahkan gambar sertifikat ke folder yang sesuai.</small>
-            </div>
-        </div>
-
-        <div class="cert-modal-info">
-            <span class="cert-label" id="certModalCategory">SERTIFIKASI</span>
-            <h2 id="certModalTitle">Nama Sertifikat</h2>
-
-            <div class="cert-detail-row">
-                <span>Penyelenggara</span>
-                <strong id="certModalIssuer"></strong>
-            </div>
-
-            <div class="cert-detail-row">
-                <span>Tanggal terbit</span>
-                <strong id="certModalDate"></strong>
-            </div>
-
-            <p id="certModalDescription"></p>
-
-            <a id="certOpenImage" class="cert-open-image"
-               href="#" target="_blank" rel="noopener">
-                Buka gambar sertifikat ↗
-            </a>
-        </div>
-    </div>
-</div>
-
-
-<section id="kontak">
-  <div class="wrap reveal">
-    <div class="contact">
-      <h2>Ayo ngobrol!</h2>
-      <p>Punya ide, tawaran proyek, atau sekadar ingin menyapa? Kirim pesan ke contact saya yang ada dibawah ini.</p>
-      <div class="btns">
-        <a class="btn main" href="mailto:langprmnaa@gmail.com">Email</a>
-        <a class="btn ghost" href="https://wa.me/6281290494307" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn ghost" href="https://instagram.com/langgprmnaaa_" target="_blank" rel="noopener">Instagram</a>
-        <a class="btn ghost" href="https://linkedin.com/in/gilangdwipermana" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
+  </section>
+
+  <!-- JENDELA DETAIL SERTIFIKAT / LIGHTBOX -->
+  <div class="cert-modal" id="certModal" aria-hidden="true">
+      <div class="cert-modal-backdrop" data-close-cert></div>
+
+      <div class="cert-modal-box" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+          <button class="cert-modal-close" type="button" aria-label="Tutup detail" data-close-cert>×</button>
+
+          <div class="cert-modal-image-wrap">
+              <img id="certModalImage" src="" alt="Pratinjau sertifikat">
+              <div id="certImageFallback" class="cert-image-fallback">
+                  <span>✦</span>
+                  <p>Pratinjau belum tersedia.</p>
+                  <small>Tambahkan gambar ke folder yang sesuai.</small>
+              </div>
+          </div>
+
+          <div class="cert-modal-info">
+              <span class="cert-modal-label" id="certModalCategory">SERTIFIKASI</span>
+              <h2 id="certModalTitle">Nama Sertifikat</h2>
+
+              <div class="cert-detail-row" id="certIssuerRow">
+                  <span>Penyelenggara</span>
+                  <strong id="certModalIssuer"></strong>
+              </div>
+
+              <div class="cert-detail-row" id="certDateRow">
+                  <span>Tanggal terbit</span>
+                  <strong id="certModalDate"></strong>
+              </div>
+
+              <p id="certModalDescription"></p>
+
+              <a id="certOpenImage" class="cert-open-image" href="#" target="_blank" rel="noopener">
+                  Buka gambar sertifikat ↗
+              </a>
+          </div>
+      </div>
   </div>
-</section>
 
-<footer>© <span id="year"></span> Gilang Dwi Permana. Dibuat dengan HTML, CSS, dan JavaScript.</footer>
+  <!-- 06. CONTACT CTA & FOOTER (NAVY CRAFTO STYLE + 4 PLAIN ICONS) -->
+  <section id="kontak" class="contact-section">
+    <div class="wrap reveal">
+      <div class="contact">
+        <span class="contact-eyebrow">Mari berkolaborasi</span>
+        <h2>Let's Talk!</h2>
+        <p class="contact-subtitle">Ingin berbicara lebih lanjut? Hubungi saya melalui media berikut:</p>
 
-<script src="script.js"></script>
-<script src="navbar.js"></script>
+        <div class="contact-grid">
+          <!-- Email -->
+          <a href="mailto:langprmnaa@gmail.com" class="contact-card email-card" title="Email" data-cursor="hover">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/6281290494307" target="_blank" rel="noopener" class="contact-card whatsapp-card" title="WhatsApp" data-cursor="hover">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com/langgprmnaaa_" target="_blank" rel="noopener" class="contact-card instagram-card" title="Instagram" data-cursor="hover">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://linkedin.com/in/gilangdwipermana" target="_blank" rel="noopener" class="contact-card linkedin-card" title="LinkedIn" data-cursor="hover">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Gilang Dwi Permana. Dibuat dengan HTML, CSS, dan JavaScript.</span>
+      <a href="#beranda" class="back-top" data-cursor="hover">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="navbar.js"></script>
 </body>
 </html>

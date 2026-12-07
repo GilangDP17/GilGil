@@ -1,73 +1,122 @@
-
 document.addEventListener("DOMContentLoaded", () => {
-    const nav = document.getElementById("cyberNav");
-    const toggle = document.getElementById("navToggle");
-    const menu = document.getElementById("navMenu");
+  const nav = document.getElementById("pillNav");
+  const navItems = document.querySelectorAll(".pill-nav .nav-item");
+  const navItemsContainer = document.querySelector(".pill-nav .nav-items");
+  const navBrand = document.querySelector(".pill-nav .nav-brand");
 
-    // Hentikan jika elemen navbar tidak ditemukan
-    if (!nav || !toggle || !menu) {
-        console.warn("Elemen navbar belum sesuai dengan HTML.");
-        return;
+  if (!nav) {
+    console.warn("Navbar tidak ditemukan.");
+    return;
+  }
+
+  function handleScroll() {
+    if (window.pageYOffset > 50) {
+      nav.classList.add("scrolled");
+      nav.classList.remove("expanded", "menu-open");
+      if (navItemsContainer) navItemsContainer.classList.remove("show");
+    } else {
+      nav.classList.remove("scrolled", "expanded");
     }
+  }
 
-    // Buka dan tutup menu HP
-    toggle.addEventListener("click", () => {
-        const isOpen = menu.classList.toggle("show");
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  handleScroll();
 
-        toggle.classList.toggle("open", isOpen);
-        toggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    // Tutup menu setelah tautan diklik
-    menu.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            menu.classList.remove("show");
-            toggle.classList.remove("open");
-            toggle.setAttribute("aria-expanded", "false");
-        });
-    });
-
-    // Tutup menu jika pengguna mengeklik luar navbar
-    document.addEventListener("click", event => {
-        if (!nav.contains(event.target)) {
-            menu.classList.remove("show");
-            toggle.classList.remove("open");
-            toggle.setAttribute("aria-expanded", "false");
+  if (navBrand) {
+    navBrand.addEventListener("click", (e) => {
+      if (nav.classList.contains("scrolled")) {
+        e.preventDefault();
+        const isExpanded = nav.classList.toggle("expanded");
+        if (window.innerWidth <= 900 && navItemsContainer) {
+          navItemsContainer.classList.toggle("show", isExpanded);
         }
+      } else if (window.innerWidth <= 900 && navItemsContainer) {
+        e.preventDefault();
+        nav.classList.toggle("menu-open");
+        navItemsContainer.classList.toggle("show");
+      }
     });
+  }
 
-    // Efek navbar ketika halaman digulir
-    function updateNavbar() {
-        nav.classList.toggle("scrolled", window.scrollY > 30);
+  nav.addEventListener("click", (e) => {
+    if (nav.classList.contains("scrolled") && !nav.classList.contains("expanded")) {
+      if (!e.target.closest(".nav-item")) {
+        e.preventDefault();
+        e.stopPropagation();
+        nav.classList.add("expanded");
+        if (window.innerWidth <= 900 && navItemsContainer) {
+          navItemsContainer.classList.add("show");
+        }
+      }
+    } else if (window.innerWidth <= 900 && !nav.classList.contains("scrolled")) {
+      if (!e.target.closest(".nav-items") && !e.target.closest(".nav-brand")) {
+        nav.classList.toggle("menu-open");
+        if (navItemsContainer) navItemsContainer.classList.toggle("show");
+      }
     }
+  });
 
-    updateNavbar();
+  document.addEventListener("click", (e) => {
+    if (!nav.contains(e.target)) {
+      nav.classList.remove("expanded", "menu-open");
+      if (navItemsContainer) navItemsContainer.classList.remove("show");
+    }
+  });
 
-    window.addEventListener("scroll", updateNavbar, {
-        passive: true
+  navItems.forEach((item) => {
+    item.addEventListener("click", (e) => {
+      nav.classList.remove("expanded", "menu-open");
+      if (navItemsContainer) navItemsContainer.classList.remove("show");
+
+      const href = item.getAttribute("href");
+      if (href && href.startsWith("#")) {
+        e.preventDefault();
+        const target = document.getElementById(href.substring(1));
+        if (target) {
+          const offset = nav.classList.contains("scrolled") ? 76 : nav.offsetHeight + 24;
+          window.scrollTo({
+            top: target.offsetTop - offset,
+            behavior: "smooth",
+          });
+        }
+      }
     });
+  });
 
-    // Tandai menu sesuai section yang terlihat
-    const sections = document.querySelectorAll(
-        "#beranda, #tentang, #keahlian, #pengalaman, #proyek, #sertifikat, #kontak"
+  const sections = document.querySelectorAll(
+    "#beranda, #tentang, #proyek, #Skills, #pengalaman, #sertifikat, #kontak"
+  );
+
+  if ("IntersectionObserver" in window && sections.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navItems.forEach((link) => {
+            link.classList.toggle(
+              "active",
+              link.getAttribute("href") === `#${entry.target.id}`
+            );
+          });
+        });
+      },
+      {
+        threshold: 0.25,
+        rootMargin: "-90px 0px -45% 0px",
+      }
     );
 
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
+    sections.forEach((section) => observer.observe(section));
+  }
 
-                menu.querySelectorAll(".nav-link").forEach(link => {
-                    link.classList.toggle(
-                        "active",
-                        link.getAttribute("href") === "#" + entry.target.id
-                    );
-                });
-            });
-        }, {
-            rootMargin: "-30% 0px -60% 0px"
-        });
-
-        sections.forEach(section => observer.observe(section));
-    }
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (window.innerWidth > 900) {
+        nav.classList.remove("menu-open");
+        if (navItemsContainer) navItemsContainer.classList.remove("show");
+      }
+    }, 200);
+  });
 });
