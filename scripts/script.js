@@ -1,4 +1,64 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const preloader = document.getElementById("preloader");
+
+  if (preloader) {
+    const startedAt = performance.now();
+    let finishScheduled = false;
+    let fallbackTimer;
+
+    function finishPreloader() {
+      if (finishScheduled) return;
+      finishScheduled = true;
+      window.clearTimeout(fallbackTimer);
+
+      const minimumDuration = reduceMotion ? 0 : 1300;
+      const remaining = Math.max(0, minimumDuration - (performance.now() - startedAt));
+      window.setTimeout(() => {
+        preloader.classList.add("is-hidden");
+        document.body.classList.remove("is-loading");
+        document.body.removeAttribute("aria-busy");
+        window.setTimeout(() => preloader.remove(), 500);
+      }, remaining);
+    }
+
+    document.body.classList.add("is-loading");
+    document.body.setAttribute("aria-busy", "true");
+    fallbackTimer = window.setTimeout(finishPreloader, 2600);
+
+    if (document.readyState === "complete") {
+      finishPreloader();
+    } else {
+      window.addEventListener("load", finishPreloader, { once: true });
+    }
+  }
+
+  const themeToggles = document.querySelectorAll(".nav-theme-toggle");
+
+  function setContentTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    themeToggles.forEach((toggle) => {
+      toggle.setAttribute("aria-pressed", String(isDark));
+      toggle.setAttribute(
+        "aria-label",
+        isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"
+      );
+
+      const themeIcon = toggle.querySelector(".nav-theme-icon");
+      const themeLabel = toggle.querySelector(".nav-theme-label");
+      if (themeIcon) themeIcon.textContent = isDark ? "☀" : "☾";
+      if (themeLabel) themeLabel.textContent = isDark ? "Mode terang" : "Mode gelap";
+    });
+  }
+
+  setContentTheme("light");
+  themeToggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      setContentTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+  });
+
   /* =========================================
      TYPING ANIMATION
      ========================================= */
@@ -34,110 +94,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================
-     CUSTOM CURSOR (CRAFTO SIGNATURE)
-     ========================================= */
-  const cursor = document.getElementById("customCursor");
-  const isFinePointer = window.matchMedia("(pointer: fine)").matches;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (cursor && isFinePointer && !reduceMotion) {
-    const dotWrap = cursor.querySelector(".cursor-dot-wrap");
-    const ringWrap = cursor.querySelector(".cursor-ring-wrap");
-    const label = cursor.querySelector(".cursor-label");
-
-    let mouseX = 0;
-    let mouseY = 0;
-    let dotX = 0;
-    let dotY = 0;
-    let ringX = 0;
-    let ringY = 0;
-    let initialized = false;
-    let lastTime = performance.now();
-
-    document.body.classList.add("has-custom-cursor");
-
-    window.addEventListener(
-      "mousemove",
-      (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-
-        if (!initialized) {
-          dotX = ringX = mouseX;
-          dotY = ringY = mouseY;
-          initialized = true;
-        }
-
-        cursor.classList.add("is-visible");
-      },
-      { passive: true }
-    );
-
-    document.addEventListener("mouseleave", () => {
-      cursor.classList.remove("is-visible");
-    });
-
-    (function renderCursor(now) {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-
-      if (initialized) {
-        const dotEase = 1 - Math.exp(-34 * dt);
-        const ringEase = 1 - Math.exp(-13 * dt);
-
-        dotX += (mouseX - dotX) * dotEase;
-        dotY += (mouseY - dotY) * dotEase;
-        ringX += (mouseX - ringX) * ringEase;
-        ringY += (mouseY - ringY) * ringEase;
-
-        if (dotWrap) {
-          dotWrap.style.transform = `translate3d(${dotX}px, ${dotY}px, 0)`;
-        }
-        if (ringWrap) {
-          ringWrap.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-        }
-      }
-
-      requestAnimationFrame(renderCursor);
-    })(lastTime);
-
-    document.querySelectorAll("a, button, [data-cursor]").forEach((el) => {
-      el.addEventListener("mouseenter", () => {
-        const mode = el.dataset.cursor || "hover";
-        if (mode === "view") {
-          cursor.classList.add("is-view");
-          cursor.classList.remove("is-hover");
-          if (label) label.textContent = el.dataset.cursorText || "LIHAT";
-        } else {
-          cursor.classList.add("is-hover");
-          cursor.classList.remove("is-view");
-        }
-      });
-
-      el.addEventListener("mouseleave", () => {
-        cursor.classList.remove("is-hover", "is-view");
-      });
-    });
-  }
-
-  /* =========================================
-     HERO PORTRAIT PARALLAX HOVER
-     ========================================= */
-  const photo = document.getElementById("photo");
-
-  if (photo && !reduceMotion && isFinePointer) {
-    window.addEventListener(
-      "mousemove",
-      (e) => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 10;
-        const y = (e.clientY / window.innerHeight - 0.5) * -10;
-        photo.style.transform = `perspective(800px) rotateY(${x}deg) rotateX(${y}deg)`;
-      },
-      { passive: true }
-    );
-  }
-
-  /* =========================================
      SCROLL PROGRESS & FOOTER YEAR
      ========================================= */
   const progressBar = document.getElementById("progress");
@@ -160,36 +116,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================
-     SCROLL REVEAL + SKILL BARS + COUNTERS
+     SCROLL REVEAL + COUNTERS
      ========================================= */
   function activateReveal(el) {
     if (el.dataset.animated === "true") return;
     el.dataset.animated = "true";
     el.classList.add("is-visible");
-
-    el.querySelectorAll(".skill-bar-item").forEach((item) => {
-      const target = Number(item.dataset.p) || 0;
-      const fill = item.querySelector(".skill-fill");
-      const pctEl = item.querySelector(".skill-percent");
-
-      if (fill) {
-        fill.style.width = `${target}%`;
-      }
-
-      if (!pctEl) return;
-      if (reduceMotion || target === 0) {
-        pctEl.textContent = `${target}%`;
-        return;
-      }
-
-      let current = 0;
-      const step = Math.max(1, Math.ceil(target / 45));
-      const timer = setInterval(() => {
-        current = Math.min(target, current + step);
-        pctEl.textContent = `${current}%`;
-        if (current >= target) clearInterval(timer);
-      }, 24);
-    });
 
     el.querySelectorAll("[data-n]").forEach((numEl) => {
       const target = Number(numEl.dataset.n);
@@ -209,7 +141,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const revealEls = document.querySelectorAll(".reveal");
+  const staggerGroups = document.querySelectorAll(
+    ".about-pillars, .projects-grid, .skills-grid, .journey-grid, .cert-grid"
+  );
+  staggerGroups.forEach((group) => {
+    Array.from(group.children).forEach((item, index) => {
+      item.classList.add("scroll-item");
+      item.style.setProperty("--scroll-item-delay", `${(index % 3) * 100}ms`);
+    });
+  });
+
+  const revealEls = document.querySelectorAll(".reveal, .scroll-item");
 
   if (reduceMotion || !("IntersectionObserver" in window)) {
     revealEls.forEach(activateReveal);
