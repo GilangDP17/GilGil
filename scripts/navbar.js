@@ -4,6 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const navToggle = document.querySelector(".pill-nav .nav-menu-toggle");
   const navSchedule = document.querySelector(".pill-nav .nav-schedule");
   const navBrand = document.querySelector(".pill-nav .nav-brand");
+  const getNavLabels = () => document.documentElement.lang === "en"
+    ? { open: "Open menu", close: "Close menu", home: "Gilang, back to home", navigation: "Open navigation" }
+    : { open: "Buka menu", close: "Tutup menu", home: "Gilang, kembali ke beranda", navigation: "Buka navigasi" };
 
   if (!nav) {
     console.warn("Navbar tidak ditemukan.");
@@ -13,16 +16,18 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeMenu() {
     nav.classList.remove("menu-open");
     navToggle?.setAttribute("aria-expanded", "false");
-    navToggle?.setAttribute("aria-label", "Buka menu");
+    const labels = getNavLabels();
+    navToggle?.setAttribute("aria-label", labels.open);
     if (nav.classList.contains("scrolled")) {
       navBrand?.setAttribute("aria-expanded", "false");
-      navBrand?.setAttribute("aria-label", "Buka navigasi");
+      navBrand?.setAttribute("aria-label", labels.navigation);
     } else {
       navBrand?.removeAttribute("aria-expanded");
-      navBrand?.setAttribute("aria-label", "Gilang, kembali ke beranda");
+      navBrand?.setAttribute("aria-label", labels.home);
     }
   }
 
+  window.addEventListener("portfolio-language-change", closeMenu);
   function handleScroll() {
     const isScrolled = window.pageYOffset > 50;
     const wasScrolled = nav.classList.contains("scrolled");
@@ -38,7 +43,8 @@ document.addEventListener("DOMContentLoaded", () => {
   navToggle?.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("menu-open");
     navToggle.setAttribute("aria-expanded", String(isOpen));
-    navToggle.setAttribute("aria-label", isOpen ? "Tutup menu" : "Buka menu");
+    const labels = getNavLabels();
+    navToggle.setAttribute("aria-label", isOpen ? labels.close : labels.open);
   });
 
   navBrand?.addEventListener("click", (e) => {
@@ -46,7 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     const isOpen = nav.classList.toggle("menu-open");
     navBrand.setAttribute("aria-expanded", String(isOpen));
-    navBrand.setAttribute("aria-label", isOpen ? "Tutup navigasi" : "Buka navigasi");
+    const labels = getNavLabels();
+    navBrand.setAttribute("aria-label", isOpen ? labels.close : labels.navigation);
   });
 
   navSchedule?.addEventListener("click", closeMenu);

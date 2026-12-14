@@ -37,22 +37,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function setContentTheme(theme) {
     const isDark = theme === "dark";
+    const isEnglish = document.documentElement.lang === "en";
     document.documentElement.dataset.theme = isDark ? "dark" : "light";
     themeToggles.forEach((toggle) => {
       toggle.setAttribute("aria-pressed", String(isDark));
       toggle.setAttribute(
         "aria-label",
-        isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"
+        isDark
+          ? (isEnglish ? "Enable light mode" : "Aktifkan mode terang")
+          : (isEnglish ? "Enable dark mode" : "Aktifkan mode gelap")
       );
 
       const themeIcon = toggle.querySelector(".nav-theme-icon");
       const themeLabel = toggle.querySelector(".nav-theme-label");
       if (themeIcon) themeIcon.textContent = isDark ? "☀" : "☾";
-      if (themeLabel) themeLabel.textContent = isDark ? "Mode terang" : "Mode gelap";
+      if (themeLabel) {
+        themeLabel.textContent = isDark
+          ? (isEnglish ? "Light mode" : "Mode terang")
+          : (isEnglish ? "Dark mode" : "Mode gelap");
+      }
     });
   }
 
   setContentTheme("light");
+  window.addEventListener("portfolio-language-change", () => {
+    setContentTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  });
+
+  const marqueeTrack = document.querySelector(".marquee-track");
+  const marqueeBaseGroup = marqueeTrack?.querySelector(".marquee-group");
+
+  if (marqueeTrack && marqueeBaseGroup) {
+    function fillMarquee() {
+      const groupWidth = marqueeBaseGroup.getBoundingClientRect().width;
+      if (!groupWidth) return;
+
+      marqueeTrack.style.setProperty("--marquee-distance", `-${groupWidth}px`);
+      const minimumTrackWidth = window.innerWidth + groupWidth;
+      while (marqueeTrack.scrollWidth < minimumTrackWidth) {
+        marqueeTrack.appendChild(marqueeBaseGroup.cloneNode(true));
+      }
+    }
+
+    fillMarquee();
+    window.addEventListener("resize", fillMarquee, { passive: true });
+    window.addEventListener("portfolio-language-change", fillMarquee);
+  }
+
   themeToggles.forEach((toggle) => {
     toggle.addEventListener("click", () => {
       setContentTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
@@ -62,17 +93,24 @@ document.addEventListener("DOMContentLoaded", () => {
   /* =========================================
      TYPING ANIMATION
      ========================================= */
-  const roles = [
-    "Cyber Security Enthusiast",
-    "Network Engineering Student",
-    "Web Developer",
-  ];
+  const rolesByLanguage = {
+    id: ["Peminat Keamanan Siber", "Pelajar Teknik Jaringan", "Pengembang Web"],
+    en: ["Cyber Security Enthusiast", "Network Engineering Student", "Web Developer"],
+  };
+  let roles = rolesByLanguage[document.documentElement.lang] || rolesByLanguage.id;
   const typingEl = document.getElementById("typing");
 
   if (typingEl) {
     let roleIdx = 0;
     let charIdx = 0;
     let deleting = false;
+
+    window.addEventListener("portfolio-language-change", (event) => {
+      roles = rolesByLanguage[event.detail.language] || rolesByLanguage.id;
+      roleIdx = 0;
+      charIdx = 0;
+      deleting = false;
+    });
 
     (function tick() {
       const word = roles[roleIdx];
@@ -202,6 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modal = document.getElementById("certModal");
   const modalImg = document.getElementById("certModalImage");
   const modalFallback = document.getElementById("certImageFallback");
+  const modalImageWrap = document.querySelector(".cert-modal-image-wrap");
   const modalCategory = document.getElementById("certModalCategory");
   const modalTitle = document.getElementById("certModalTitle");
   const modalIssuer = document.getElementById("certModalIssuer");
@@ -211,12 +250,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalDesc = document.getElementById("certModalDescription");
   const openImageLink = document.getElementById("certOpenImage");
 
-  function openModal({ category, title, issuer, date, desc, image, linkLabel }) {
+  function openModal({ category, title, issuer, date, desc, image, url, linkLabel, hideImage = false }) {
     if (!modal) return;
 
     if (modalCategory) modalCategory.textContent = category || "DETAIL";
     if (modalTitle) modalTitle.textContent = title || "";
     if (modalDesc) modalDesc.textContent = desc || "";
+    modal.classList.toggle("is-link-only", hideImage);
+    if (modalImageWrap) modalImageWrap.style.display = hideImage ? "none" : "";
 
     if (modalIssuerRow && modalIssuer) {
       modalIssuerRow.style.display = issuer ? "flex" : "none";
@@ -248,9 +289,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (openImageLink) {
-      if (image) {
-        openImageLink.href = image;
-        openImageLink.textContent = linkLabel || "Buka gambar ↗";
+      const destination = url || image;
+      if (destination) {
+        openImageLink.href = destination;
+        openImageLink.textContent = linkLabel || (url ? "Kunjungi website ↗" : "Buka gambar ↗");
         openImageLink.hidden = false;
       } else {
         openImageLink.hidden = true;
@@ -278,7 +320,9 @@ document.addEventListener("DOMContentLoaded", () => {
         date: card.dataset.date,
         desc: card.dataset.description,
         image: card.dataset.image,
-        linkLabel: "Buka gambar sertifikat ↗",
+        linkLabel: document.documentElement.lang === "en"
+          ? "Open certificate image ↗"
+          : "Buka gambar sertifikat ↗",
       });
     };
 
@@ -296,11 +340,15 @@ document.addEventListener("DOMContentLoaded", () => {
       openModal({
         category: card.dataset.projCategory || "PROYEK",
         title: card.dataset.projTitle,
-        issuer: card.dataset.projTags ? `Teknologi: ${card.dataset.projTags}` : "",
+        issuer: "",
         date: "",
         desc: card.dataset.projDesc,
-        image: card.dataset.projImage,
-        linkLabel: "Buka pratinjau proyek ↗",
+        image: card.dataset.projUrl ? "" : card.dataset.projImage,
+        url: card.dataset.projUrl,
+        linkLabel: document.documentElement.lang === "en"
+          ? "Visit Website ↗"
+          : "Kunjungi Website ↗",
+        hideImage: Boolean(card.dataset.projUrl),
       });
     };
 

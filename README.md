@@ -1,31 +1,10 @@
 # GilGil
 
-Portofolio pribadi berbasis HTML, CSS, dan JavaScript tanpa proses build.
+Ini adalah website portofolio pribadi saya. Di sini saya menampilkan profil,
+pendidikan, pengalaman, keterampilan, sertifikasi, dan proyek yang pernah saya
+kerjakan. Website ini dibuat menggunakan HTML, CSS, dan JavaScript.
 
-## Struktur proyek
+## Menjalankan
 
-```text
-.
-├── index.html
-├── styles/
-│   └── style.css
-├── scripts/
-│   ├── script.js
-│   └── navbar.js
-├── assets/
-│   ├── images/
-│   └── certificates/
-└── components/
-    └── background/
-        └── PixelSnow.jsx
-```
-
-`index.html` adalah halaman utama. Folder `styles/`, `scripts/`, dan `assets/`
-berisi file yang digunakan langsung oleh situs. `components/background/PixelSnow.jsx`
-merupakan komponen React/Three.js terpisah dan belum dimuat oleh halaman portofolio.
-
-## Menjalankan situs
-
-Buka `index.html` melalui server web lokal atau deploy isi folder proyek ke layanan
-hosting statis. Tidak ada proses build atau instalasi dependency yang diperlukan
-untuk menjalankan halaman portofolio.
+Buka `index.html` di browser. Tidak perlu memasang dependency atau menjalankan
+proses build.
